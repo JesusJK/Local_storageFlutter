@@ -1,0 +1,23 @@
+import 'package:flutter_riverpod/legacy.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final themeProvider = StateNotifierProvider<ThemeNotifier, bool>((res) {
+  return ThemeNotifier();
+});
+
+class ThemeNotifier extends StateNotifier<bool> {
+  ThemeNotifier() : super(false) {
+    _loadTheme();
+  }
+
+  void _loadTheme() async {
+    final pref = await SharedPreferences.getInstance();
+    state = pref.getBool('isDark') ?? false;
+  }
+
+  void _toggleTheme() async {
+    final pref = await SharedPreferences.getInstance();
+    state = !state;
+    await pref.setBool('isDark', state);
+  }
+}
